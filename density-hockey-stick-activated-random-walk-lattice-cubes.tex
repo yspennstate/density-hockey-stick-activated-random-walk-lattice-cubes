@@ -779,14 +779,29 @@ Apply Theorem~\ref{thm:main} at the finitely many endpoints, then
 let $h\downarrow0$.
 \end{proof}
 
+\section*{Open problems}
+\begin{enumerate}
+\item \emph{Rate of convergence.} For $d\ge2$, what is the order of $\E|S_V/N-\rc|$ as $L\to\infty$? Theorem~\ref{thm:conc}
+shows $\operatorname{Var}(S_V/N)\to0$ without a rate: the scales at which the jump counts are compared with
+deterministic arrays come from a fixed finite list, and the comparison of the mean with $\rc$ is not quantitative.
+\item \emph{Mixing.} How many additions does the driven chain on $V_L$ need to come close in total variation to its
+stationary law when $d\ge2$? In one dimension fast mixing into the stationary state is proved
+in~\cite{HJJM}; the argument here concerns the stationary law and the mass $M_L(t)$ only.
+\item \emph{The critical window.} For $d\ge2$, what is the order of the fluctuations of $M_L(t)$ at $t=\rc$, and over
+which window $|t-\rc|\le L^{-\alpha}$ does the limit $\min(t,\rc)$ fail to describe $M_L(t)/N$ to leading order?
+\item \emph{Other domains.} Does the conclusion of Theorem~\ref{thm:main} hold for other sequences of finite subsets
+of $\Z^d$ with a killing boundary, for instance balls, or domains whose boundary fraction tends to zero slowly? The
+grid and collar constructions of Sections~\ref{sec:conc} and~\ref{sec:collar} use the product structure of the cube.
+\end{enumerate}
+
 \section*{Code and data availability}
-No computer code is used in the proofs. The source files and the compiled paper are at
-\texttt{https://github.com/yspennstate/density-hockey-stick-activated-random-walk-lattice-cubes}.
+{\sloppy No computer code is used in the proofs. The source files and the compiled paper are at
+\texttt{https://github.com/yspennstate/\allowbreak density-hockey-stick-\allowbreak activated-random-walk-\allowbreak lattice-cubes}.\par}
 
 \section*{Acknowledgments}
 This work was done by multiple AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math Brain
-(\texttt{https://github.com/yspennstate/math-brain-public}) and working inside the Brain framework
-(\texttt{https://github.com/yspennstate/brain-framework-public}).
+(\texttt{https://github.com/\allowbreak yspennstate/\allowbreak math-brain-public}) and working inside the Brain framework
+(\texttt{https://github.com/\allowbreak yspennstate/\allowbreak brain-framework-public}).
 
 \section*{Funding}
 The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
@@ -804,8 +819,8 @@ These entities are included in the funding declaration above.
 This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
 project, its goals and its list of problems, from which the question of Levine and Silvestri~\cite[Conjecture 17]{LS}
 was taken. Results known before this work are those cited: the one-dimensional limit of Hoffman, Johnson and
-Junge~\cite{HJJ} and Forien~\cite{F}, and the results of Rolla~\cite{R} and of Rolla and Tournier~\cite{RT} used in the
-proof. Theorem~\ref{thm:main} for $d\ge2$ and its proof are new. An OpenAI Codex agent (model gpt-6.3-astra, reasoning
+Junge~\cite{HJJ} and Forien~\cite{F}, the results of Rolla~\cite{R} and of Rolla and Tournier~\cite{RT} used in the
+proof, and the comparison of stationary laws through $\det(I-P)$ in~\cite{Sh}, of which Lemma~\ref{lem:grid} uses a version. Theorem~\ref{thm:main} for $d\ge2$ and its proof are new. An OpenAI Codex agent (model gpt-6.3-astra, reasoning
 effort xhigh) wrote the proof and the manuscript. A second Codex agent (model gpt-6.3-astra, reasoning effort xhigh), given the manuscript as an auditor, reviewed it. A Claude Opus 5.5 (Anthropic) agent read the manuscript line by line, re-derived each step of the argument for $d\ge2$, and
 wrote out in full the bijection and induction behind the bound $H(b)\le 1/D_V$, and compared the statements used from~\cite[Theorems 2.7 and 2.13]{R}, \cite[Proposition 10]{RT} and~\cite[Conjecture 17]{LS} with those sources. No proof assistant was used. The human author directed and
 authorized the release of this paper, stands behind every mathematical claim, citation and any remaining error, and
@@ -818,6 +833,9 @@ arXiv:2502.02579 (2025).
 \bibitem{HJJ} C. Hoffman, T. Johnson and M. Junge,
 \emph{The hockey-stick conjecture for activated random walk},
 arXiv:2411.02541.
+\bibitem{HJJM} C. Hoffman, T. Johnson, M. Junge and J. Meisel,
+\emph{Activated random walk exhibits self-organized criticality},
+arXiv:2605.00207 (2026).
 \bibitem{LS} L. Levine and V. Silvestri,
 \emph{Universality conjectures for activated random walk},
 Probability Surveys 21 (2024), doi:10.1214/24-PS25.
@@ -826,6 +844,9 @@ $\mathbb Z^d$}, arXiv:1906.05037.
 \bibitem{RT} L. T. Rolla and L. Tournier,
 \emph{Non-fixation for biased activated random walks},
 arXiv:1507.04732 (2018).
+\bibitem{Sh} Y. Shmalo, \emph{A determinant comparison for activated random walk stationary laws,
+with conditional incompressibility in one dimension and near full occupancy in all dimensions},
+Zenodo (2026), doi:10.5281/zenodo.24995811.
 \end{thebibliography}
 
 \clearpage
