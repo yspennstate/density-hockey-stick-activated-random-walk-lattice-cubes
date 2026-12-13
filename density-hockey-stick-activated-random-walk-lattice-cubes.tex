@@ -1,0 +1,856 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,geometry}
+\setlength{\emergencystretch}{2em}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\rc}{\rho_{\rm c}}
+\title{The density and hockey-stick limits for activated random walk on lattice cubes}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia (BRAG Research Partnership).}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The density of the stationary state of activated random walk in a wired
+lattice cube converges in probability to the infinite-volume critical
+density. Under uniform driving from empty the limiting density is the
+minimum of the additions per site and the critical density. The jump
+counts admit deterministic approximations at most scales in a finite
+list. Harmonic extension of boundary errors and independent cell
+comparisons give concentration. Tracing the walk through collars
+separating cells gives a lower bound on the probability of density
+near the critical value.
+\end{abstract}
+\section{Statement}
+On $V=V_L=\{1,\ldots,L\}^d$ let $N=L^d$, $d\ge1$.
+An active particle jumps at rate one to a uniformly chosen nearest
+neighbour and dies on leaving $V$. A lone active sleeps at rate
+$\lambda\in(0,\infty)$, and an arrival wakes a sleeper. Write
+$p=\lambda/(1+\lambda)$. Let $\rc$ be the infimum of means for which
+i.i.d.\ active Poisson counts on $\Z^d$ give positive probability of
+infinitely many visits to the origin.
+From empty, add one active at a time at independent uniform sites and
+stabilize (run until all survivors sleep) after each addition. Write
+$M_L(t)$ for the mass after $\lfloor tN\rfloor$ additions.
+Let $\pi_V$ be the law of the final sleeper set from one active at each site,
+$S_V$ its size.
+
+Levine and Silvestri \cite[Conjecture 17]{LS} ask whether
+$M_L(t)/N$ converges in probability to $\min(t,\rc)$.
+Hoffman, Johnson and Junge \cite[Theorem 1]{HJJ} establish the limit
+on the line with exponential deviation bounds.
+Forien \cite[Theorem 3 and \S2.5]{F} gives another proof
+and discusses the higher-dimensional obstacles.
+
+\begin{theorem}\label{thm:main}
+For every integer $d\ge1$, every fixed $0<\lambda<\infty$ and every
+fixed $t\ge0$, as $L\to\infty$,
+\[
+ \frac{S_V}{N}\xrightarrow{\rm P}\rc,
+ \qquad \frac{M_L(t)}{N}\xrightarrow{\rm P}\min(t,\rc).
+\]
+\end{theorem}
+In particular this includes the square at sleep rate one and all
+fixed $t>\rc$. The proof uses two distinct decompositions. A grid of
+sites with prescribed jump counts separates independent calculations
+for concentration. A grid separated from cell interiors by collars
+controls the cost of comparing a supercritical stabilization with the
+stationary law.
+
+\section{Stacks and stochastic comparisons}
+The finite-graph arguments use the substochastic jump matrix $P=P_V$
+on a nonempty finite set $V$, with missing row mass sent to a sink.
+Assume every vertex can reach the sink. For $B\subset V$ let
+$P_B$ be the principal submatrix, $D_B=\det(I-P_B)$ and
+$D_\varnothing=1$. A random arrow at $x$ has this jump law, including
+the sink. The probability that independent arrows at sites of $B$
+have no directed cycle in $B$ is $D_B$. Indeed, inclusion-exclusion
+over simple directed cycles gives the determinant expansion, since
+distinct simultaneous cycles are disjoint. This probability is positive
+by following shortest paths to the sink.
+
+Use independent stacks of arrows and independent Bernoulli$(p)$ marks
+for sleep opportunities. In the usual instruction stacks
+\cite[\S2]{R}, sleep instructions occur with probability $p$ and a jump
+otherwise. Sleep instructions are ineffective in the presence of
+company. A site with $n\ge1$ particles received in total, including its
+initial actives, sends out $n-\xi_x(n)$ jumps when locally stabilized.
+Here $\xi_x(n)$ indicates at least one sleep instruction between jumps
+$n-1$ and $n$, counting the beginning as jump zero. Set $\xi_x(0)=0$.
+The marks for positive arguments are independent, and independent of
+jump directions. This formula follows by keeping the last particle
+until the first effective sleep or its jump. Earlier sleeps either fail
+or are undone by the next arrival. In particular, the output count is
+nondecreasing in $n$.
+
+Given a vector $u$ of nonnegative integers, let $A(u)$ count incoming
+arrows from the first $u_x$ arrows at each $x$, ignoring sink arrivals.
+For all-active input $b\ge0$, the legal jump counts are the least
+nonnegative fixed point of
+\[
+ u_x=b_x+A_x(u)-\xi_x(b_x+A_x(u)).
+\]
+Indeed one may process arrivals in batches, repeatedly stabilizing
+locally. Iteration from zero is increasing and bounded by any fixed
+point. Termination holds almost surely, for the total possible jumps
+are bounded by routing all particles to the sink without sleep, an
+acceptable stabilization. These facts also follow from least action
+and abelianness \cite[\S2]{R}. In particular, fixing the realized counts entering a block and supplying
+them all at the start reproduces its actual internal jumps and final bits.
+Indeed the internal sequence remains legal with arrivals advanced and
+has the same end state by local abelianness. The same batch argument applies if
+each update stabilizes an entire block, sending its exports to the next
+batch. The cumulative exports depend only on cumulative inputs and
+are nondecreasing in them by the local formula.
+
+From $b=\one$ any additional particles can legally walk to the sink
+first because each has company at every departure. They follow
+independent random walks and leave fresh stacks for the original
+particles. Thus $\pi_V$ is stationary under every driving site, as in
+\cite[\S2.2]{F}. Also, for arbitrary all-active inputs, adding particles
+stochastically increases retained mass. Force the extras out by
+acceptable topplings, waking them whenever necessary, and then
+stabilize the original input. No original particle sleeps during the
+first phase. Least action bounds the legal number of exits above by
+the number in this procedure. For an arbitrary all-active input, legally route excess above one
+until every site has at most one active, stopping a moving particle
+at the first vacancy or the sink. This takes finitely many steps
+almost surely by absorption. Conditional on the exposed instructions
+the remaining stacks are fresh, so the mass comparison with $\one$
+shows that $S_V$ stochastically dominates every such mass. By abelianness the driven
+chain has the law of stabilizing its entire batch of additions at once.
+
+
+\begin{lemma}\label{lem:lower}
+For each fixed $t\ge0$ and $\epsilon>0$,
+$\Prob\{M_L(t)/N<\min(t,\rc)-\epsilon\}\to0$.
+Also $\rc\le1$, and $\Prob\{S_V/N<\rc-\epsilon\}\to0$.
+\end{lemma}
+\begin{proof}
+For the lower bound take $0<s<\min(t,\rc)$. A Poisson$(sN)$ prefix
+of the independent uniform additions, with length independent of
+locations, gives i.i.d.\ Poisson$(s)$ counts and lies within the driven
+batch with probability tending to one. Expected exits from this prefix
+are $o(N)$ by \cite[Proposition 10]{RT}, since the boxes have vanishing
+boundary fraction and subcritical Poisson input fixates. Indeed zero
+probability of infinitely many visits to the origin extends to every
+site by translation invariance and a countable union. Apply stochastic
+mass monotonicity conditional on both input vectors and use the law of
+large numbers for the prefix and Markov's inequality for exits. This proves the lower statement as
+$s\uparrow\min(t,\rc)$, with the zero case immediate. The capacity
+bound $M_L(t)\le N$ for all $t$ gives $\rc\le1$ and stationary
+domination gives the last conclusion.
+\end{proof}
+
+\section{Concentration on cubes}\label{sec:conc}
+\begin{theorem}\label{thm:conc}
+For every fixed $d$ and $0<p<1$,
+$\operatorname{Var}(S_V/N)\to0$ as $L\to\infty$.
+\end{theorem}
+The proof compares the jump counts at cell boundaries with deterministic
+arrays. The family of arrays is small at each scale. Most of a fixed
+list of scales approximate a given realization well, so two independent
+realizations admit a common scale.
+
+\subsection{A random potential}
+Write $n=L+1$, $P=P_V$, $G=(I-P)^{-1}$, and let $s$ be the final
+zero-one vector and $u$ the legal jump vector from input $\one$.
+Let $\|\cdot\|_\infty$ denote the maximum norm.
+\begin{lemma}\label{lem:green}
+As $n\to\infty$,
+\[
+ \left\| n^{-2}u-v\right\|_\infty\longrightarrow 0
+ \quad\text{in probability},\qquad v=n^{-2}G(\one-s).
+\]
+\end{lemma}
+\begin{proof}
+For any prefix of a legal evolution, let $a$ be the jump counts so far
+and $b$ the current vector of particle numbers, including sleepers.
+Conservation and symmetry give
+\[
+ a=G(\one-b)+G(A(a)-Pa).
+\]
+The entries of $G$ are nonnegative by its geometric series.
+The first term is bounded above entrywise by $G\one\le d n^2\one$.
+Indeed the expected exit time is bounded by the exit time in one
+coordinate, with mean $d i(n-i)$ from coordinate $i$.
+Stop at stabilization or when some count reaches
+$J=\lceil 2d n^2\rceil$. For fixed $x$ the second term at $x$ is
+a martingale with one increment per jump from $y$ to $z$ equal to
+$f(z)-Pf(y)$, where $f(y)=G(x,y)$ and $f$ vanishes outside.
+Choose sites by a legal rule without looking ahead. In the filtration used here the departure site and the decision
+to jump are known just before the direction is sampled. Sleep attempts
+between jumps have zero martingale increment.
+Use $\langle\cdot,\cdot\rangle$ for the counting-measure inner
+product. The sum over $y$ of the squared ranges of $f$ on neighbours of $y$
+is at most $C_d \langle f,(I-P)f\rangle=C_d G(x,x)$,
+by subtracting $f(y)$ and summing squared edge differences in counting measure.
+Here and below $C_d$ denotes finite constants depending only on $d$.
+Also $G(x,x)\le dn$ since visits to $x$ are bounded by visits of
+the first coordinate to $x_1$ before that coordinate exits. The
+one-dimensional lazy Green diagonal is $2d x_1(n-x_1)/n$ by the
+piecewise linear difference equation.
+
+The sum of conditional squared ranges is at most $C_d Jn$.
+For a centered variable in a range of length $r$ its log exponential
+moment at $t$ is at most $t^2r^2/8$, by integrating twice the tilted
+variance bound $r^2/4$. Iteration after subtracting this predictable
+bound, padding with zero increments to $NJ$ jumps, gives a two-sided
+tail at $\eta n^2$ at most $2\exp(-c_d\eta^2 n)$ for $c_d>0$.
+A union bound over $x$ shows that with probability tending to one the
+stopped error is below $\eta n^2$ for any fixed $0<\eta<1$.
+On this event no count reaches $J$. Taking $b=s$ proves the result.
+\end{proof}
+
+\subsection{Deterministic approximation on many scales}
+Let $M$ be a power of two. In each coordinate use grid lines at
+$t_i=\lfloor i n/M\rfloor$, $0\le i\le M$. A cell consists of sites
+strictly between consecutive lines in every coordinate. Its closure
+includes both endpoints of each interval. Put $l=n/M$ and take
+$n\ge 6M$. A grid vertex outside $V$ has jump count and potential
+zero. For an array $h$ on the closed grid domain define
+\[
+ \mathcal D_M(h)^2=M^{-d}\sum_B\max_{y\in\overline B}|h(y)|^2
+\]
+over these $M^d$ cells $B$.
+
+\begin{lemma}\label{lem:approx}
+Given $\alpha,\tau>0$, there is an integer $J_0$ such that for any
+$J_0$ consecutive sufficiently large dyadic $M$, with $n$ at least
+six times the largest, the following holds.
+For each $M$ there is a deterministic list $\mathcal L_M$ of at most
+$\exp(\tau M^d)$ arrays vanishing on the exterior lines. For every
+$0\le b\le\one$, at more than three quarters of these scales some
+$h\in\mathcal L_M$ satisfies
+\[
+ \mathcal D_M(n^{-2}Gb-h)\le\alpha M^{-2}.
+\]
+\end{lemma}
+\begin{proof}
+Use the sine functions
+$e_k(y)=2^{d/2}\prod_{i=1}^d\sin(\pi k_i y_i/n)$,
+$1\le k_i<n$. They are orthonormal in the discrete norm with weight
+$n^{-d}$ by summing the finite trigonometric series. Their eigenvalues
+for $I-P$ are
+$\lambda_k=d^{-1}\sum_i(1-\cos(\pi k_i/n))$.
+Writing $r_k=\max_i k_i$, we have
+$c_d r_k^2\le n^2\lambda_k\le C_d r_k^2$. Therefore
+\[
+ n^{-2}Gb=\sum_k a_k e_k,\qquad \sum_k r_k^4 a_k^2\le C_d .
+\]
+For any coefficients $z_k$, extend $h=\sum z_k e_k$ to real
+arguments on $[0,n]^d$. Then
+\begin{equation}\label{eq:sup}
+ \mathcal D_M(h)^2\le C_d\sum_k (1+r_k/M)^{2d} z_k^2 .
+\end{equation}
+Indeed, after scaling to the unit cube the continuous grid rectangles
+have side lengths between $1/(2M)$ and $2/M$. On each use successively
+in every coordinate the inequality
+$\sup_I |g|^2\le 2|I|^{-1}\int_I g^2+2|I|\int_I(g')^2$
+from the fundamental theorem of calculus.
+After summation each mixed derivative in $j$ distinct coordinates has
+squared integral weighted by at most $C_d M^{-2j}$. Orthogonality of
+the sine and, in differentiated coordinates, cosine families gives
+\eqref{eq:sup}.
+
+Set $T=\beta n^2/M^2$ for small $\beta>0$.
+Replacing $n^{-2}Gb$ by $e^{-T(I-P)}n^{-2}Gb$ costs at most
+$\beta M^{-2}$ in maximum norm, by integrating $n^{-2}e^{-t(I-P)}b$
+for $0\le t\le T$. The semigroup is substochastic by its Poisson
+series. Fix a large power of two $K$, let $m=M/K\ge1$ and discard
+the smoothed modes $r_k>m$. For their sum $h_M^{\rm tail}$,
+\eqref{eq:sup} gives
+\[
+ \sum_M M^4 \mathcal D_M(h_M^{\rm tail})^2
+ \le C_d\sum_k r_k^4 a_k^2
+ \sum_{M<Kr_k}
+ (M/r_k)^4 (1+r_k/M)^{2d} e^{-2c_d\beta(r_k/M)^2}
+ \le C(d,K,\beta).
+\]
+All scales in the sums are dyadic. The inner sum is uniformly finite
+by exponential decay for $M/r_k\downarrow0$ and the fixed upper cutoff.
+
+The low coefficients after smoothing lie in an ellipsoid with axes
+$C_d/r_k^2$ for $r_k\le m$. In Euclidean distance take a net of
+radius $\beta/M^2$. Its cardinality has logarithm at most
+\[
+ \sum_{r_k\le m}\log\left[C_d(1+M^2/(\beta r_k^2))\right]
+ \le C_d m^d(1+\log(K^2/\beta))\qquad (0<\beta<1).
+\]
+For the first bound take a maximal separated subset of the ellipsoid
+at the stated radius $r=\beta/M^2$. Balls of radius $r/2$ around
+these points have disjoint interiors and fit in the ellipsoid with
+axes $2(a+r/2)$, with $a$ denoting the corresponding original
+axis, by the triangle inequality after rescaling coordinates. Compare volumes. For the second, group $r_k$
+between $m2^{-j-1}$ and $m2^{-j}$, with at most $m^d2^{-jd}$ indices.
+The net gives the list of sine arrays and its error in $\mathcal D_M$
+is at most $C_d\beta/M^2$ by \eqref{eq:sup}.
+Choose $\beta$ so the two non-tail errors sum to at most
+$\alpha/(2M^2)$, then $K$ so the log cardinality is at most
+$\tau M^d$. Finally take $J_0>16C(d,K,\beta)/\alpha^2$.
+The tail estimate leaves fewer than a quarter of the scales with
+$M^2\mathcal D_M(h_M^{\rm tail})>\alpha/2$.
+\end{proof}
+
+\subsection{Uniform comparison inside one cell}
+For a cell $B$ let $\partial B$ denote its external nearest neighbours.
+For prescribed nonnegative integer counts $k_y$, $y\in\partial B$,
+add to the initial one active per site in $B$ all arrows into $B$
+among the first $k_y$ at $y$. Take $k_y=0$ outside $V$. Stabilize
+with killing on leaving $B$, and let $s(k),u(k)$ be the final bits
+and jump counts there. Use the same stacks for all prescriptions.
+
+\begin{lemma}\label{lem:bracket}
+Given $\eta>0$, there exist $\delta>0$ and $l_0$ depending only on
+$\eta,d$ such that the following holds for $l\ge l_0$.
+For deterministic endpoints $0\le k^-\le k^+$ with
+$\max_y(k^+_y-k^-_y)\le\delta l^2$,
+\[
+ \E\max_{k^-\le k\le k^+}
+ \frac{\left|\sum_{x\in B}(s_x(k)-s_x(k^-))\right|}{|B|}
+ \le\eta .
+\]
+\end{lemma}
+\begin{proof}
+Write $u^\pm=u(k^\pm)$. Every $u(k)$ lies between them by monotonicity.
+Each deterministic prescription gives the same law $\pi_B$ for the
+bits, as the boundary inputs are independent of the cell stacks.
+Subtract the two expected conservation equations. Write
+$g=\E(u^+-u^-)$ and $d_y=k_y^+-k_y^-$ on the exterior. This gives
+\[
+ g(x)=\sum_{z\in B}P_{xz}g(z)+
+     \frac1{2d}\sum_{y\in\partial B:\, y\sim x} d_y,
+\]
+where $y\sim x$ means nearest neighbours. The expected number
+of arrows from $x$ to $y$ inside the cell equals
+$P_{xy}\E u_x^\pm$, by revealing directions only upon use.
+The counts are integrable by comparison to routing the entire finite
+input to absorption. Thus $\E(u^+-u^-)$ is harmonic in $B$ with
+boundary values $k^+-k^-$, by symmetry of simple random walk. In
+particular it is at most $\delta l^2$ pointwise.
+
+Choose a function $f$ in $[0,1]$ vanishing on the first two layers
+inside all faces, extended by zero outside $B$, and equal to
+one except on at most $C_d\theta |B|$ sites. Here $0<\theta<1/8$
+is fixed and $l$ sufficiently large. Take a product of smooth cutoffs
+in the coordinates rising from zero to one between distances
+$\theta l/2$ and $\theta l$ from the faces. Neighbour differences
+are bounded by $C_d/(\theta l)$ and
+$|P_B f-f|\le C_d/(\theta l)^2$ by the second derivative bound.
+The prescribed inputs differ only where $f=0$. Hence conservation
+gives, with $Z_{x,j}$ the target of the $j$th arrow from $x$,
+\[
+ \sum_x f(x)(s_x(k)-s_x(k^-))
+ =\sum_{x\in B}\sum_{u_x^-<j\le u_x(k)}
+          (f(Z_{x,j})-f(x)).
+\]
+At each $x$ the expected absolute drift bound over this interval is
+at most $C_d\delta/\theta^2$. For the centered terms use the
+maximum of the partial sums from $u_x^-$ through $u_x^+$.
+Specifically, stabilize the lower input and then add the difference
+to the upper input, stabilizing again. The latter phase uses precisely
+these extra arrows by abelianness. Summing
+$f(Z_{x,j})-P_B f(x)$ only when a jump is made at $x$ gives a
+martingale with terminal second moment at most
+$C_d\E(u_x^+-u_x^-)/(\theta l)^2\le C_d\delta/\theta^2$.
+For a bounded time horizon the same bound holds for the second
+moment. The expected maximum absolute value through that horizon is
+at most twice the square root of this bound. Indeed if $D$ is the
+absolute maximum and $Z$ the terminal value, stopping at level $t$
+gives $t\Prob(D\ge t)\le\E(|Z|\one_{D\ge t})$. Integrating in $t$
+and applying Cauchy--Schwarz gives $\E D^2\le4\E Z^2$.
+Let the horizon tend to infinity by monotone convergence.
+This controls all intermediate lengths without any stopping-time
+assumption on the selected $k$. Removing the cutoff gives an expected
+normalized error at most
+$C_d(\theta+\sqrt\delta/\theta+\delta/\theta^2)$.
+First choose $\theta$ small, then $\delta$ small and $l_0$ large.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:conc}]
+Fix $0<\eta<1/8$ and use Lemma~\ref{lem:bracket} with this tolerance,
+taking $0<\delta<1$. For each scale and array $h$ prescribe at a
+boundary site $y$ the two counts
+\[
+ k_y^- =\max(0,\lfloor n^2 h(y)-\delta l^2/4\rfloor),\qquad
+ k_y^+ =\max(0,\lceil n^2 h(y)+\delta l^2/4\rceil),
+\]
+both zero outside $V$. For large $l$ their difference is at most
+$\delta l^2$. Write $X_B$ for the density from $k^-$, $E_B$ for the
+maximum normalized discrepancy in Lemma~\ref{lem:bracket}, and
+$\mu_B$ for the mean density under $\pi_B$. Both variables are in
+$[0,1]$, $\E X_B=\mu_B$ and $\E E_B\le\eta$.
+For fixed $h$ they are functions only of the stacks in $\overline B$.
+Colour the cells by the parities of their $d$ indices. Within each
+colour the closures are disjoint, so the pairs are independent.
+Each colour has $(M/2)^d$ cells. By the exponential bound for
+bounded centered variables used in Lemma~\ref{lem:green}, except
+with probability at most $3\cdot2^d\exp(-2\eta^2(M/2)^d)$,
+\[
+ \left| M^{-d}\sum_B(X_B-\mu_B)\right|\le\eta,
+ \qquad M^{-d}\sum_B E_B\le2\eta .
+\]
+Choose $\tau=\eta^2/2^d$ and $\alpha>0$ so small that
+$(8\alpha/\delta)^2<\eta$. Use Lemma~\ref{lem:approx}.
+The union bound over all arrays and all listed scales has failure
+probability less than $\eta$ by taking the smallest scale $M$
+sufficiently large, since $\sum_{M\ {\rm dyadic}}e^{-\tau M^d}$
+converges. Fix this finite list of scales before sending $n$ to infinity.
+
+By Lemma~\ref{lem:green}, with probability tending to one
+$\|n^{-2}u-v\|_\infty\le\delta/(8M_{\max}^2)$, where $M_{\max}$
+is the largest listed scale. For more than three quarters of the
+scales, choose an approximating array for $v$ as in
+Lemma~\ref{lem:approx}. On all but $\eta M^d$ cells its maximum
+error is at most $\delta/(8M^2)$ by the squared average bound.
+There the true external counts are between the prescribed endpoints.
+The actual final bits in such a cell equal $s(k)$ for the true
+external counts $k$, by the block stabilization property in Section~2.
+Thus the actual cell density differs from $X_B$ by at most $E_B$.
+On the exceptional cells use the bound one. With these scales fixed,
+the grid sites have proportion $o(1)$ and each cell has relative
+volume $(1+o(1))M^{-d}$. Consequently, with probability at least
+$1-\eta-o(1)$, at more than three quarters of the listed scales,
+\[
+ \left| S_V/N-M^{-d}\sum_B\mu_B\right|\le 4\eta+o(1).
+\]
+The means here depend on $n,M$ but are deterministic. Two independent
+samples satisfying this conclusion share at least one scale. Hence
+their densities differ by at most $8\eta+o(1)$ except with probability
+at most $2\eta+o(1)$. Their mean squared difference is twice the
+variance. Let $n\to\infty$ and then $\eta\downarrow0$.
+\end{proof}
+
+\section{Counting consistent transfers}
+\begin{lemma}\label{lem:count}
+For any integer vector $b$ on $V$,
+\[
+ H(b):=\sum_{u\ge0}\Prob\{u=b+A(u)\}\le D_V^{-1}.
+\]
+Equality holds for $b\ge0$.
+\end{lemma}
+\begin{proof}
+Route positive units of $b$ along successive unused arrows, annihilating
+a positive and a negative unit when they meet. Stop each path on
+annihilation or at the sink. This terminates almost surely since the
+finite chain is absorbing. Every solution must contain each consumed
+arrow, by induction, since a positive residual coordinate needs at least
+one departure. After each step subtract the consumed departure and
+update the balance by moving one unit. This gives a bijection of solutions
+with those for the residual balance in the remaining stacks.
+A nonpositive residual with a negative entry admits no solution by
+summing coordinates. Otherwise the residual is zero, and the unused
+stacks are fresh by sequential revelation. Thus $H(b)\le H(0)$ with
+equality for $b\ge0$, initially allowing infinite expectations.
+
+Take $b=\one$ and route to absorption. Of the solutions exactly one
+has acyclic last arrows, namely the routing counts. Their last arrows
+are acyclic since a last jump inside requires a later departure at its
+destination. Any other solution adds a nonempty balanced set of arrows,
+so its last arrows on the support of the increment stay in that support
+and contain a cycle. Delete one last arrow at every site and sum over the prescribed destinations. For each prescribed
+acyclic family $e$, the remaining balance is
+$\one-\one+\operatorname{in}(e)=\operatorname{in}(e)\ge0$,
+where $\operatorname{in}$ counts nonsink arrivals. The sum over the
+remaining lengths equals $H(0)$ independently of $e$, since for fixed
+lengths the prescribed last arrows have product weight independent of
+all preceding arrows. Summing over $e$ gives $1=D_V H(0)$.
+\end{proof}
+
+
+Partition $V$ into blocks and kill each walk on exiting its block
+in the separate calculations. A vector $k$ records the proposed
+incoming counts at all sites from other blocks. Call it consistent
+if the resulting exports to other blocks are exactly $k$. Actual
+incoming counts are consistent and reproduce the global output.
+Write $A^{\rm cross}(u)$ for the arrivals counted by $A(u)$ whose
+arrows cross blocks.
+For a deterministic all-active input $b$ and fixed incoming vector $k$,
+first route excess particles inside each block until every site has at
+most one particle. A moving particle stops at a vacancy or on leaving
+the block. Denote the retained zero-one vector by $T$ and the departure
+counts of this phase by $u$. All these topplings are legal. The
+departure counts are nondecreasing in $k$, by iterating the local rule
+$n\mapsto(n-1)^+$ from zero, where $z^+=\max(z,0)$. In a consistent
+stabilization call a block good if $u_x\ge1$ throughout it. Then $T$
+equals one there. In this definition use the actual incoming counts
+of the global stabilization and the original arrow stacks for the
+first phase of each separate block calculation.
+
+\begin{lemma}\label{lem:transfer}
+For any specified set $\mathcal G$ of blocks let $R$ be the union
+of the other blocks. For any family $\mathcal E$ of configurations on
+the good blocks,
+\[
+ \Prob_b\{\mathcal G\text{ good, output in }\mathcal E\}
+ \le 2^{|R|}\,\frac{\prod_{B\in\mathcal G}D_B}{D_V}
+       \left(\bigotimes_{B\in\mathcal G}\pi_B\right)(\mathcal E).
+\]
+\end{lemma}
+\begin{proof}
+Sum over all deterministic $k$, allowing overcounting of consistent
+solutions. For each
+$T$ (at most $2^{|R|}$ choices) take the independent second phase
+from $T$ on fresh stacks, and fix its output and cross-block exports
+$h$. The probability of these outcomes given a first phase ending at
+$T$ is the same for all $k$ and all first-phase paths. The first phase
+requires
+\[
+ u=b-T+h+A(u),\qquad k=h+A^{\rm cross}(u).
+\]
+Thus $u$ and its arrows determine $k$ once $h$ is fixed.
+On the good blocks delete one last routing arrow per site. These
+arrows have no internal cycle there, since a jump to an already
+occupied site requires a later departure, and a jump to a vacant site
+on a supposed cycle needs a later departure there to have any outgoing
+arrow at all. More explicitly, a site that has already sent a particle
+stays occupied. Hence arrival after its last departure is impossible.
+For a fixed deleted family $e$ the remaining balance has signed source
+$b-T+h-\one_{V\setminus R}+\operatorname{in}(e)$, where $\one_U$
+is the indicator vector of $U$. Dropping further constraints and using
+Lemma~\ref{lem:count} bounds the sum over lengths by $D_V^{-1}$.
+Summing over $e$ contributes $\prod_{B\in\mathcal G}D_B$.
+The second phase on the good blocks has product law, proving the bound.
+\end{proof}
+
+\section{A lower probability uniform in the side length}
+\label{sec:collar}
+
+\begin{theorem}\label{thm:collar}
+For every $d\ge1$ and $0<p<1$, there exists $K_d<\infty$ depending
+only on dimension such that, for $0<\epsilon<1$,
+\[
+ \liminf_{L\to\infty}\Prob\{S_{V_L}/L^d\le\rc+\epsilon\}
+ \ \ge\ \exp(-K_d\epsilon^{-d}).
+\]
+For $d=2$ the right side can be replaced by $\exp(-1024/\epsilon)$.
+In particular the infimum of these probabilities over \emph{all}
+side lengths is positive for each $\epsilon>0$.
+\end{theorem}
+
+\subsection{Tracing across a collar}
+Fix integers $1\le w<L/2$, $H=L+1$, $m\ge2$, and form the large
+cube $U=V_{mH-1}$. Let $\Gamma$ be its sites with a coordinate divisible
+by $H$. Its complement consists of $m^d$ cells of side $L$. In each
+cell retain a concentric core of side $L-2w$ and call the remaining
+$u_L=L^d-(L-2w)^d$ sites its collar. Write $C$ for the union of the
+cores and $W$ for the union of the collars. Put $A=C\cup\Gamma$ and
+trace the killed walk on $A$, that is, keep only successive visits to
+$A$, with transition matrix
+\[
+ Q=P_{AA}+P_{AW}(I-P_W)^{-1}P_{WA}.
+\]
+Here $P=P_U$ and rectangular subscripts specify row and column sets.
+Absorption gives the inverse by its geometric series. Before reaching
+a different core a walk must hit $\Gamma$. The restriction of $Q$ to
+one core is therefore the trace of the walk killed on leaving its
+own cell. Let $Y$ have the mass law from one active per core site
+with this restricted kernel and sleep probability $p$.
+
+On a single cell the stationary mass obeys
+\begin{equation}\label{eq:collarsandwich}
+ Y\ \le_{\rm st}\ S_{V_L}\ \le_{\rm st}\ Y+u_L ,
+\end{equation}
+where $\le_{\rm st}$ denotes stochastic order.
+Indeed, increasing any sleep marks decreases the least jump vector by
+monotone iteration and hence decreases exits. Set every collar mark to
+one. With one initial active per site each collar site keeps one
+permanently, and every further arrival is routed onward, using a
+fresh arrow. Following excursions through the collar gives the
+independent trace transitions, including self-loops. With all collar
+marks zero, first route the initial collar particles to the core or
+to the sink. The extra arrivals at the core leave its stationary law
+unchanged, and no collar particle is retained. Both endpoint procedures
+use the monotone local response from Section~2.
+
+\subsection{The cost of the grid}
+Write $D^Q_J=\det(I-Q_{JJ})$ for $J\subset A$ and let
+\[
+ R=\frac{D^Q_\Gamma\prod_{B}D^Q_B}{D^Q_A},
+\]
+where $B$ ranges over the individual cores.
+\begin{lemma}\label{lem:grid}
+There are constants $b_d$ such that
+\[
+ 0\le m^{-d}\log R\le b_d(H/w)^d.
+\]
+In dimension two one may use the upper bound $64H/(3w)$ instead.
+\end{lemma}
+\begin{proof}
+By block elimination $D^Q_J=D_{J\cup W}/D_W$, and $Q_{CC}$
+is block diagonal. Thus
+\[
+ R=\frac{D_{\Gamma\cup W}D_{C\cup W}}{D_U D_W}.
+\]
+For any subset $J$ we have
+$-\log D_J=\sum_{a\ge1}\operatorname{tr}(P_J^a)/a$ by symmetry and
+spectral radius below one from absorption. In the resulting series
+for $\log R$ the only surviving rooted closed walks
+visit both $\Gamma$ and $C$. Each has weight its walk probability
+divided by its length. Every such walk has maximum displacement in
+the sup norm from its root at least $w/2$.
+
+For a free walk of length $2h$ the probability of return with maximum
+displacement at least $w/2$ is at most
+$a_d h^{-d/2}\exp(-w^2/(8h))$ for a constant $a_d$.
+Indeed, split the bridge into halves and reverse the second, using
+symmetry. In the first half use a union bound over signed coordinates.
+For each coordinate the exponential of $t$ times its value divided
+by the $j$th power of the one-step exponential moment at time $j$
+is a mean-one martingale. The one-step moment is at most
+$e^{t^2/2}$ by the centered bounded-variable estimate. Stopping by
+time $h$ at level $w/2$ and taking $t=w/(2h)$ gives the exponential
+factor. For the return in the remaining half, the maximum transition
+probability in $h$ steps is $O_d(h^{-d/2})$. To see this, condition
+on the counts of steps in each coordinate. Except with probability
+$\le d\exp(-h/(2d^2))$ every count is at least $h/(2d)$ by the same
+bounded-variable estimate. Given the counts the independent signs
+give binomial point probabilities $O_d(h^{-1/2})$ in each coordinate.
+Summing with weight $1/(2h)$ gives $O_d(w^{-d})$ per root by comparison
+on $[h,h+1]$ with the integral of
+$x^{-1-d/2}\exp(-w^2/(8x))$. There are at most $(mH)^d$ roots.
+
+For the sharper planar bound, the two diagonal coordinates of planar
+simple random walk are independent simple walks. The central binomial
+probability $v_h=4^{-h}\binom{2h}h$ satisfies $v_h^2\le1/(3h+1)$
+by induction using $v_h/v_{h-1}=(2h-1)/(2h)$.
+Let $r$ be the distance of a root to
+the nearest grid line, including the exterior lines at $0,mH$.
+There are at most $4H m^2$ roots for each $r$, by counting residues
+modulo $H$. A contributing path has maximum displacement at least
+$k=\max(r,w+1-r)$, since distance to the lines is $1$-Lipschitz
+in the sup norm. Reflect after the first hit of a line at displacement
+$k$ in any of the four signed coordinate directions. The free return
+probability with this displacement threshold is at most
+\[
+ 4\left[4^{-h}\binom{2h}{h+k}\right]^2
+ \le \frac4{3h}\exp(-k^2/h).
+\]
+For $k\le h$, the ratio of the indicated binomial coefficient to the
+central one is
+$\prod_{i=1}^k(1-(2i-1)/(h+i))\le e^{-k^2/(2h)}$.
+For $k>h$ the coefficient vanishes. The sum with weight $1/(2h)$ is
+at most $4/(3k^2)$, since the integral of $x^{-2}e^{-k^2/x}$
+over $[h,h+1]$ is at least $e^{-k^2/h}/(2h^2)$.
+Finally $\sum_{r\ge0}\max(r,w+1-r)^{-2}\le4/w$.
+For even $w=2j$ use $2\sum_{k\ge j+1} k^{-2}\le 2/j$.
+For odd $w=2j-1$ use $j^{-2}+2\sum_{k>j}k^{-2}
+\le j^{-2}+2/j\le4/(2j-1)$. This proves the bound.
+\end{proof}
+
+\subsection{Transfer from a supercritical input}
+\begin{proof}[Proof of Theorem~\ref{thm:collar}]
+On $U$ use i.i.d.\ Poisson input of mean $q>\rc$, with one extra
+active at every grid site. Set all sleep marks on $W\cup\Gamma$ to
+zero and keep the original marks on $C$. This can only increase
+the number of arrows used at any site relative to the unmodified
+supercritical input, by local monotonicity. Equivalently, first
+route all initial particles on $W$ to $A$ or the sink. Conditional
+on the resulting input on $A$, the remaining process has fresh
+independent trace stacks with kernel $Q$. In particular each grid
+site starts with at least one particle. The trace description follows
+by following each new excursion immediately to its end, which uses
+only unused independent arrows.
+
+Use the cores and the entire grid as blocks. In the first phase
+of Lemma~\ref{lem:transfer}, route every grid particle until it
+leaves the grid block, so that $T=0$ there. Every grid site sends
+at least one arrow. Its last arrows have no cycle in the grid, since
+any arrival there before termination requires a subsequent departure.
+Thus the proof of that lemma includes a factor $D^Q_\Gamma$ with no
+choice of $T$ or second-phase mass on the grid. For a specified
+collection of $g$ good cores, the other cores have at most
+$2^{(m^d-g)L^d}$ choices of $T$. Omitting their determinants
+increases the bound relative to $R$ by a factor
+$(D_* )^{-(m^d-g)}$, where $D_*=D^Q_B>0$ is common to all cores
+and independent of $m$. This application conditions on the initial
+trace input only, never on realized interblock transfers.
+
+For unmodified infinite-volume Poisson input of mean $q>\rc$,
+each site has infinitely many jumps almost surely by the activity
+criterion and the zero-one law \cite[Theorems 2.7 and 2.13]{R}. Equivalently the legal
+jump count at the center of increasing killed cubes tends to infinity
+almost surely. Indeed the fixation criterion uses instruction counts.
+Every infinite stack contains infinitely many jump instructions,
+and positive probability of infinitely many visits at a fixed site
+is equivalent to positive probability of activity, by translation
+invariance and countability. Each directed nearest-neighbour edge there carries
+infinitely many jumps in this limit by the independent arrow stacks.
+
+By domain monotonicity one can center such a cube at any site with
+a given minimum distance from the boundary of $U$.
+For fixed $L,w$ the proportion of cores that are good tends to one
+in probability as $m\to\infty$. Indeed, for each cell use the
+straight path of length $w+1$ from a grid site to the adjacent face
+of the core, ignoring cells along the outer boundary. Its starting
+site fires arbitrarily many times in probability in the bulk by
+comparison with the unmodified input. This statement holds in the
+trace since every departure at a grid site begins one trace step.
+Among the first $K$ independent trace arrows there, each has probability
+at least $(2d)^{-(w+1)}$ to enter the core at the prescribed point.
+For fixed $K$ first let the outer distance grow, then let $K$ grow.
+A union bound supplies arbitrarily
+many incoming particles, and propagating departures throughout the
+fixed connected core gives goodness. Indeed a site with $a$ arrivals
+sends at least $a-1$ arrows during excess routing. Infinitely many
+arrows in each stack point along each available nearest-neighbour
+edge almost surely. Compare by monotonicity to the routing with a
+fixed large number of arrivals at the prescribed point alone, and
+use Markov's inequality on the fraction of unsuccessful cores. This reasoning requires no
+independence between the firing count and its stack.
+
+Put $g_L=H^d-L^d$. The grid has at most $m^d g_L$ sites, since
+$|U|=(mH-1)^d$. By the law of large numbers the input mass is at most
+$m^d(q H^d+g_L+\eta)$ with probability tending to one for any
+$\eta>0$. For $a<0$ set $Z_Y(a)=\E e^{aY}$ and write $B_{L,w}$
+for either applicable upper bound in Lemma~\ref{lem:grid}.
+Fix $0<\delta<1/2$. Applying the transfer bound and exponential
+Markov to the good cores gives
+\[
+ 1-o(1)\le
+ \sum_{0\le j\le\delta m^d}\binom{m^d}{j}
+ (2^{L^d}/D_*)^j
+ \exp\{m^d[B_{L,w}-a(q H^d+g_L+\eta)]\}
+ Z_Y(a)^{m^d-j}.
+\]
+Here $j$ counts the omitted cores. The sum of the binomial coefficients
+is at most
+$\exp\{m^d[-\delta\log\delta-(1-\delta)\log(1-\delta)]\}$
+by weighting the binomial expansion with probabilities $\delta,1-\delta$.
+Take logarithms, divide by $m^d$, let $m\to\infty$ and then let
+$\delta,\eta\downarrow0$ and $q\downarrow\rc$. All factors per
+omitted core are fixed and finite at this stage. Consequently
+\[
+ \log Z_Y(a)\ge a(\rc H^d+g_L)-B_{L,w}.
+\]
+By \eqref{eq:collarsandwich}, taking $a=-b/L^d$ for $b>0$ and
+writing $X_L=S_{V_L}/L^d$,
+\begin{equation}\label{eq:uniform}
+ \E e^{-b(X_L-\rc)}\ge
+ \exp\left[-B_{L,w}-b\frac{(1+\rc)g_L+u_L}{L^d}\right].
+\end{equation}
+Choose $w=\lfloor\epsilon L/(8d)\rfloor$ for all sufficiently large
+$L$. Then $u_L/L^d\le\epsilon/4$ and $g_L/L^d\to0$. Set
+$B_0=b_d(8d/\epsilon)^d$, or $B_0=1024/(3\epsilon)$ in the plane.
+For each fixed $b$, the contribution to the expectation on the left
+from $X_L<\rc-\eta$ vanishes by Lemma~\ref{lem:lower} and boundedness.
+The part from $X_L>\rc+\epsilon$ is at most $e^{-b\epsilon}$.
+Letting $L\to\infty$ along a subsequence realizing the lower limit
+of the probability and then $\eta\downarrow0$ gives
+\[
+ \liminf_L \Prob\{X_L\le\rc+\epsilon\}
+ \ge e^{-B_0-b\epsilon/4}-e^{-b\epsilon}.
+\]
+Taking $b=2(B_0+\log2)/\epsilon$ gives at least
+$\exp(-3B_0/2-3\log(2)/2)$, which proves the stated estimates.
+For any fixed smaller side the empty output has positive probability:
+require jumps without sleep along specified paths to the sink for
+the finitely many particles.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Suppose the stationary mean density exceeds $\rc+2\epsilon$ on a
+subsequence for some $0<\epsilon<1$. By Theorem~\ref{thm:collar}
+the variance of $S_V/N$ then has a positive lower limit there,
+contrary to Theorem~\ref{thm:conc}. Lemma~\ref{lem:lower} and
+boundedness give the matching lower bound for the means. This proves
+stationary convergence by concentration. The driven lower bound is
+Lemma~\ref{lem:lower}, and the upper bound follows from stationary
+domination and $M_L(t)\le\lfloor tN\rfloor$.
+\end{proof}
+\begin{corollary}\label{cor:compact}
+For uniform driving from empty, every fixed $T>0$ satisfies
+\[
+ \sup_{0\le t\le T}|M_L(t)/N-\min(t,\rc)|\xrightarrow{\rm P}0.
+\]
+\end{corollary}
+\begin{proof}
+Use a fixed finite partition of $[0,T]$ of mesh at most $h$.
+On a subinterval $[r,s]$ the mass at $t$ is bounded above by
+$M_L(r)+hN+1$ and below by $M_L(s)-hN-1$, since one addition can
+increase mass by at most one. The limiting curve is nondecreasing.
+Apply Theorem~\ref{thm:main} at the finitely many endpoints, then
+let $h\downarrow0$.
+\end{proof}
+
+\section*{Code and data availability}
+No computer code is used in the proofs. The source files and the compiled paper are at
+\texttt{https://github.com/yspennstate/density-hockey-stick-activated-random-walk-lattice-cubes}.
+
+\section*{Acknowledgments}
+This work was done by multiple AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math Brain
+(\texttt{https://github.com/yspennstate/math-brain-public}) and working inside the Brain framework
+(\texttt{https://github.com/yspennstate/brain-framework-public}).
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs,
+by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
+project, its goals and its list of problems, from which the question of Levine and Silvestri~\cite[Conjecture 17]{LS}
+was taken. Results known before this work are those cited: the one-dimensional limit of Hoffman, Johnson and
+Junge~\cite{HJJ} and Forien~\cite{F}, and the results of Rolla~\cite{R} and of Rolla and Tournier~\cite{RT} used in the
+proof. Theorem~\ref{thm:main} for $d\ge2$ and its proof are new. An OpenAI Codex agent (model gpt-6.3-astra, reasoning
+effort xhigh) wrote the proof and the manuscript. A second Codex agent (model gpt-6.3-astra, reasoning effort xhigh), given the manuscript as an auditor, reviewed it. A Claude Opus 5.5 (Anthropic) agent read the manuscript line by line, re-derived each step of the argument for $d\ge2$, and
+wrote out in full the bijection and induction behind the bound $H(b)\le 1/D_V$, and compared the statements used from~\cite[Theorems 2.7 and 2.13]{R}, \cite[Proposition 10]{RT} and~\cite[Conjecture 17]{LS} with those sources. No proof assistant was used. The human author directed and
+authorized the release of this paper, stands behind every mathematical claim, citation and any remaining error, and
+assumes full and sole scholarly responsibility.
+
+\begin{thebibliography}{9}
+\bibitem{F} N. Forien, \emph{A new proof of superadditivity and of the
+density conjecture for Activated Random Walks on the line},
+arXiv:2502.02579 (2025).
+\bibitem{HJJ} C. Hoffman, T. Johnson and M. Junge,
+\emph{The hockey-stick conjecture for activated random walk},
+arXiv:2411.02541.
+\bibitem{LS} L. Levine and V. Silvestri,
+\emph{Universality conjectures for activated random walk},
+Probability Surveys 21 (2024), doi:10.1214/24-PS25.
+\bibitem{R} L. T. Rolla, \emph{Activated random walks on
+$\mathbb Z^d$}, arXiv:1906.05037.
+\bibitem{RT} L. T. Rolla and L. Tournier,
+\emph{Non-fixation for biased activated random walks},
+arXiv:1507.04732 (2018).
+\end{thebibliography}
+
+\clearpage
+\section*{Symbols}
+\small
+\begin{tabular}{@{}lp{0.65\linewidth}@{}}
+\toprule
+Symbol & Meaning\\ \midrule
+$d,L,V,N$ & Dimension, side length, domain, number of sites\\
+$\lambda,p,\rc$ & Sleep rate, sleep probability, infinite-volume threshold\\
+$t,M_L(t)$ & Additions per site and retained mass from empty\\
+$\pi_V,S_V$ & Stationary law and mass from one active per site\\
+$P_B,D_B$ & Restricted transition matrix and determinant of $I-P_B$\\
+$b,u,A,\xi,s$ & Input or balance, jump counts, arrivals from arrows, sleep marks, final occupancy bits\\
+$n,G,v$ & Side plus one, killed Green matrix, normalized potential\\
+$M,B,l,t_i$ & Cells per coordinate, one cell, nominal cell side, grid positions\\
+$\mathcal D_M,\mathcal L_M$ & Root mean square of cell maxima and list of approximations\\
+$e_k,\lambda_k,r_k$ & Sine function, eigenvalue and frequency size\\
+$k^-,k^+,X_B,E_B,\mu_B$ & Boundary counts, reference density, maximum discrepancy and stationary mean density\\
+$H(b),e,\operatorname{in}(e)$ & Expected number of balances, deleted arrows and their arrivals\\
+$k,h,T$ & Proposed transfers, second-phase exports, first-phase occupancy\\
+$\mathcal G,R,\mathcal E$ & Specified good blocks, remaining sites, output event\\
+$w,H,m,U,\Gamma$ & Collar width, cell pitch, cells per direction, large cube, separating grid\\
+$C,W,A,Q,Y$ & Union of cores, union of collars, retained sites, trace matrix, mass on one traced core\\
+$R,B_{L,w},g_L,u_L$ & Determinant ratio, log cost bound per cell, grid allowance and collar size per cell\\
+\bottomrule
+\end{tabular}
+\end{document}
